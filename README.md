@@ -3,62 +3,68 @@
 [![build](https://github.com/j4ckk0/XsdViewer/actions/workflows/build.yml/badge.svg)](https://github.com/j4ckk0/XsdViewer/actions/workflows/build.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/org.jtools/xsdviewer-core?label=xsdviewer-core)](https://central.sonatype.com/artifact/org.jtools/xsdviewer-core)
 
-**See what a schema says.** XsdViewer draws an XML Schema the way you think about it: what a
-document of it holds, how its declarations refer to one another, what changed between two versions
-— in your browser, from one file you download. It reads WSDL services and Schematron rules the same way.
+**See what a schema says.** Drop an XML Schema on XsdViewer and read it as a drawing: what a document
+holds, what is optional, what repeats, and what changed between two versions.
 
-| | |
+### [⬇ Download XsdViewer](https://github.com/j4ckk0/XsdViewer/releases/latest)
+
+Windows, Linux and macOS (Apple silicon) · free and open source · Java included, nothing to install ·
+[see the tour](https://j4ckk0.github.io/XsdViewer/)
+
+[![Two versions of a type side by side, what was removed in red, added in green, changed in blue](screenshots/XsdViewer-compare-view.jpg)](https://j4ckk0.github.io/XsdViewer/)
+
+*Two versions of the same type. Red is gone, green is new, blue has changed.*
+
+- **Understand a schema you did not write.** Open a type and see its content, across as many files as it takes.
+- **Know what a change touches.** The graph shows what uses a type, and what that type uses.
+- **Compare two versions** of a type, or of a whole folder of schemas.
+- **Check a document** against the schema and its Schematron rules.
+- **Keep your schemas to yourself.** Everything runs on your computer; nothing is sent anywhere.
+
+It reads WSDL services and Schematron rules the same way.
+
+| You want to | Go to |
 |---|---|
-| You read schemas | [**1. The application**](#1-the-application) — download it, run it, look |
-| You write programs that read schemas | [**2. The library**](#2-a-library-on-maven-central) — `org.jtools:xsdviewer-core`, and the HTTP API |
-| You want to read or change the code | [**3. The code**](#3-the-open-source-code) and [**4. The architecture**](#4-the-architecture) |
+| Read schemas | [**1. The application**](#1-the-application): download it, run it, look |
+| Write programs that read schemas | [**2. The library**](#2-a-library-on-maven-central): `org.jtools:xsdviewer-core`, and the HTTP API |
+| Read or change the code | [**3. The code**](#3-the-open-source-code) and [**4. The architecture**](#4-the-architecture) |
 
 ## 1. The application
 
-[**Download the latest release**](https://github.com/j4ckk0/XsdViewer/releases/latest) for Windows,
-Linux or macOS — nothing to install, a Java runtime is inside —, unpack it anywhere, start the
-launcher: the page opens in your browser. Drop a schema on it.
+### Start in three steps
+
+1. [**Download the latest release**](https://github.com/j4ckk0/XsdViewer/releases/latest) for your system.
+2. Unpack it anywhere and start the launcher: `XsdViewer.exe` on Windows, `./xsdviewer.sh` on Linux and macOS
+   (macOS asks for [one command first](#running-it)). The page opens in your browser.
+3. Drop a schema on the page. None at hand? Take one from the [samples](samples/README.md).
 
 ### Screenshots
 
-**Model view** — `ProductType` of `product.xsd`: what a document of it holds. Its attributes
-first (`@sku : Code`, `@category` optional, marked `?`), then its sequence and the elements it
-holds, each with its type in the corner and its occurrences below, dashed when optional. A named
-type, a global element or a base type carries a **+** handle that opens its own content in place,
-taken from its declaration wherever it lives — so a model can be read across files.
+**What does a document hold?** The **Model** view draws a type's attributes, then its elements in order, each
+with its type and its occurrences. Dashed means optional. A **+** opens a type in place, even when another
+file declares it.
 
 ![Model view](screenshots/XsdViewer-model-view.jpg)
 
-**Text view** — the source of `catalog.xsd`, the selected object's declaration highlighted;
-clicking a line number selects that object, and Ctrl+F searches the text.
-
-![Text view](screenshots/XsdViewer-xml-view.jpg)
-
-**Graph view** — the other question: not what a document holds, but how the declarations refer to
-one another. `CatalogType` in the centre, what it links to on the right (two levels: `publisher`
-is an `Address` from `common.xsd`, expanded from its own tab), what uses it on the left;
-cardinalities after each link, optional links dashed. The details panel on the right lists the
-links and the documentation — and, for an enumeration (a simpleType, an element or an attribute
-restricted to `xs:enumeration` values), the values with their own documentation.
+**Who uses this type?** The **Graph** view puts a declaration in the centre, what uses it on the left and what
+it refers to on the right, followed from file to file. The panel beside it lists the links, the documentation
+and the values of an enumeration.
 
 ![Graph view](screenshots/XsdViewer-graph-view.jpg)
 
-**Comparing two declarations** — side by side, wherever each of them lives. Here `ProductType`
-of `v1` against the one of `v2`, marked one after the other: `legacyCode` is only in `v1` (red),
-`weight` only in `v2` (green, its own type opened), and `@category`, `description` and `tag`
-changed their occurrences (blue). The two need not share a name, a file or a workspace.
+**Where is it written?** The **Text** view shows the source with the selected declaration highlighted. Click a
+line number to select what is declared there; Ctrl+F searches.
 
-![Comparing two declarations](screenshots/XsdViewer-compare-view.jpg)
+![Text view](screenshots/XsdViewer-xml-view.jpg)
 
-**The same two declarations as text** — the Objects section draws its pair the way its own
-**Model / Text / Graph** switch asks. Here their source alone, cut out of each file and kept at its
-own line numbers, the four differing lines marked. **Graph** shows instead the neighbourhood of each,
-the links only one side has marked; **Differences only** keeps, in whichever view, just what differs.
+**What changed in this type?** Any two declarations compare as models (the picture at the top of this page), as
+graphs or as text, here with the differing lines marked. They need not share a name, a file or a workspace, and
+**Differences only** hides the rest.
 
 ![Comparing two declarations as text](screenshots/XsdViewer-compare-text.jpg)
 
-**Comparing two workspaces** — `v1` against `v2` of the same schema set: file by file, the
-declarations and links only on one side, then the two sources side by side.
+**What changed in the whole set?** Two workspaces compare file by file: the declarations and links found on
+one side only, then the two sources side by side.
 
 ![Comparing two workspaces](screenshots/XsdViewer-compare-workspaces.jpg)
 
