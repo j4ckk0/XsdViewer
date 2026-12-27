@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XsdViewer: see what an XML Schema says</title>
+<meta name="description" content="A free, open-source viewer for XML Schema, WSDL and Schematron. Drop a schema on it and see its model, its links and what changed between two versions. Runs on your computer, Java included.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XsdViewer: see what an XML Schema says">
+<meta property="og:description" content="Drop a schema on it and see its model, its links and what changed between two versions. Free and open source.">
+<meta property="og:url" content="https://j4ckk0.github.io/XsdViewer/">
+<meta property="og:image" content="https://j4ckk0.github.io/XsdViewer/screenshots/XsdViewer-compare-view.jpg">
+<link rel="canonical" href="https://j4ckk0.github.io/XsdViewer/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='3'%3E%3Cpath d='M13 16h4M17 7v18M17 7h3M17 25h3' stroke='%239aa3af'/%3E%3Cpath d='M2 11h11v10H2z' stroke='%23ea8a1a'/%3E%3Cpath d='M20 3h10v8H20zM20 21h10v8H20z' stroke='%233b82f6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/release-downloads.js"></script>
+<script type="module" src="js/schema-demo.js"></script>
+</head>
+<body>
+
+<header class="topbar wrap">
+  <a class="brand" href="#top">XsdViewer</a>
+  <nav aria-label="Main">
+    <a href="#views">What it shows</a>
+    <a href="#download">Download</a>
+    <a href="https://github.com/j4ckk0/XsdViewer">Source on GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero wrap">
+  <h1>See what a schema says.</h1>
+  <p class="lead">XsdViewer turns an XML Schema into a drawing you can read: what a document holds, what is optional, what repeats. Drop a file on it and look.</p>
+  <p class="actions">
+    <a class="button" id="primaryDownload" href="https://github.com/j4ckk0/XsdViewer/releases/latest">Download XsdViewer</a>
+    <a href="#download">All downloads</a>
+  </p>
+  <p class="note">Free and open source. No installer, no account, and Java is included.</p>
+</section>
+
+<section class="demo wrap" aria-labelledby="demoTitle">
+  <h2 id="demoTitle">The same type, twice. Point at a line.</h2>
+  <div class="demo-panes">
+    <div class="source">
+      <p class="pane-title">product.xsd</p>
+      <div class="code">
+        <button type="button" data-declaration="ProductType" data-meaning="ProductType describes a product: two attributes, then a sequence of six elements."><i>13</i><code>&lt;xs:complexType name="<b>ProductType</b>"&gt;</code></button>
+        <button type="button" data-declaration="sequence" data-meaning="The elements come in this order, one after the other."><i>15</i><code>  &lt;xs:sequence&gt;</code></button>
+        <button type="button" data-declaration="name" data-meaning="name is required, exactly once. It is a string."><i>16</i><code>    &lt;xs:element name="<b>name</b>" type="xs:string"/&gt;</code></button>
+        <button type="button" data-declaration="description" data-meaning="description may be left out: its box is dashed."><i>17</i><code>    &lt;xs:element name="<b>description</b>" type="xs:string" minOccurs="0"/&gt;</code></button>
+        <button type="button" data-declaration="price" data-meaning="price is required. Its type, Money, is declared in another file, common.xsd."><i>18</i><code>    &lt;xs:element name="<b>price</b>" type="cmn:Money"/&gt;</code></button>
+        <button type="button" data-declaration="discount" data-meaning="discount may be left out. Its type, Percentage, is declared in common.xsd."><i>19</i><code>    &lt;xs:element name="<b>discount</b>" type="cmn:Percentage" minOccurs="0"/&gt;</code></button>
+        <button type="button" data-declaration="legacyCode" data-meaning="legacyCode may be left out. It is a string."><i>20</i><code>    &lt;xs:element name="<b>legacyCode</b>" type="xs:string" minOccurs="0"/&gt;</code></button>
+        <button type="button" data-declaration="tag" data-meaning="tag may be left out, or repeated as often as you like: 0..*"><i>21</i><code>    &lt;xs:element name="<b>tag</b>" type="xs:string" minOccurs="0" maxOccurs="unbounded"/&gt;</code></button>
+        <p><i>22</i><code>  &lt;/xs:sequence&gt;</code></p>
+        <button type="button" data-declaration="sku" data-meaning="sku is a required attribute. Its type, Code, is declared in common.xsd."><i>23</i><code>  &lt;xs:attribute name="<b>sku</b>" type="cmn:Code" use="required"/&gt;</code></button>
+        <button type="button" data-declaration="category" data-meaning="category is an attribute that may be left out."><i>24</i><code>  &lt;xs:attribute name="<b>category</b>" type="xs:string"/&gt;</code></button>
+        <p><i>25</i><code>&lt;/xs:complexType&gt;</code></p>
+      </div>
+    </div>
+    <div class="model">
+      <p class="pane-title">Its model</p>
+      <svg viewBox="0 0 472 472" role="img" aria-label="The model of ProductType: attributes sku and category, then a sequence of name, description, price, discount, legacyCode and tag. Optional ones are dashed.">
+        <g class="links">
+          <path d="M160 154H180M180 24V285M180 24H200M180 285H200M244 285H268M268 140V430M268 140H290M268 256H290"/>
+          <path class="optional" d="M180 82H200M268 198H290M268 314H290M268 372H290M268 430H290"/>
+        </g>
+        <g class="box type" data-declaration="ProductType"><rect x="10" y="134" width="150" height="40" rx="2"/><text x="18" y="147" class="kind">complexType</text><text x="18" y="164">ProductType</text></g>
+        <g class="box attribute" data-declaration="sku"><rect x="200" y="4" width="170" height="40" rx="2"/><text x="208" y="21">@sku</text><text x="362" y="36" class="of">Code</text></g>
+        <g class="box attribute optional" data-declaration="category"><rect x="200" y="62" width="170" height="40" rx="2"/><text x="208" y="79">@category ?</text><text x="362" y="94" class="of">string</text></g>
+        <g class="box sequence" data-declaration="sequence"><rect x="200" y="265" width="44" height="40" rx="4"/><text x="222" y="288" text-anchor="middle">•••</text></g>
+        <g class="box element" data-declaration="name"><rect x="290" y="120" width="170" height="40" rx="2"/><text x="298" y="137">name</text><text x="452" y="152" class="of">string</text></g>
+        <g class="box element optional" data-declaration="description"><rect x="290" y="178" width="170" height="40" rx="2"/><text x="298" y="195">description</text><text x="452" y="210" class="of">string</text><text x="298" y="230" class="occurs">0..1</text></g>
+        <g class="box element" data-declaration="price"><rect x="290" y="236" width="170" height="40" rx="2"/><text x="298" y="253">price</text><text x="452" y="268" class="of">Money</text></g>
+        <g class="box element optional" data-declaration="discount"><rect x="290" y="294" width="170" height="40" rx="2"/><text x="298" y="311">discount</text><text x="452" y="326" class="of">Percentage</text><text x="298" y="346" class="occurs">0..1</text></g>
+        <g class="box element optional" data-declaration="legacyCode"><rect x="290" y="352" width="170" height="40" rx="2"/><text x="298" y="369">legacyCode</text><text x="452" y="384" class="of">string</text><text x="298" y="404" class="occurs">0..1</text></g>
+        <g class="box element optional" data-declaration="tag"><rect x="290" y="410" width="170" height="40" rx="2"/><text x="298" y="427">tag</text><text x="452" y="442" class="of">string</text><text x="298" y="462" class="occurs">0..*</text></g>
+      </svg>
+    </div>
+  </div>
+  <p class="meaning" id="meaning" aria-live="polite">Solid boxes are required, dashed ones may be left out.</p>
+  <p class="note">A small imitation of the Model view, on one of the project's sample schemas. The application draws yours.</p>
+</section>
+
+<section class="views wrap" id="views">
+  <article>
+    <div class="text">
+      <h2>What changed between two versions?</h2>
+      <p>Put two versions of a type side by side. Red is gone, green is new, blue has changed, so you see at once that <code>legacyCode</code> was dropped and <code>weight</code> added.</p>
+      <p>It works on any two declarations, even from different files, as a model, as text or as a graph.</p>
+    </div>
+    <a class="shot" href="screenshots/XsdViewer-compare-view.jpg"><img src="screenshots/XsdViewer-compare-view.jpg" width="1920" height="1048" loading="lazy" alt="XsdViewer comparing ProductType of version 1 with version 2, the differences coloured red, green and blue"></a>
+  </article>
+  <article>
+    <div class="text">
+      <h2>Who uses this type?</h2>
+      <p>The graph puts a declaration in the centre, what uses it on the left and what it refers to on the right. Links are followed from one file to the next.</p>
+    </div>
+    <a class="shot" href="screenshots/XsdViewer-graph-view.jpg"><img src="screenshots/XsdViewer-graph-view.jpg" width="1920" height="1048" loading="lazy" alt="XsdViewer's graph of CatalogType, with the element that uses it on the left and the types it refers to on the right"></a>
+  </article>
+  <article>
+    <div class="text">
+      <h2>Which files differ in the whole set?</h2>
+      <p>Open two folders and compare them file by file: identical, different, or only on one side. Then read the two sources next to each other, line by line.</p>
+    </div>
+    <a class="shot" href="screenshots/XsdViewer-compare-workspaces.jpg"><img src="screenshots/XsdViewer-compare-workspaces.jpg" width="1920" height="1048" loading="lazy" alt="XsdViewer comparing two folders of schemas, with the status of each file and the differing lines"></a>
+  </article>
+</section>
+
+<section class="facts wrap" aria-labelledby="factsTitle">
+  <h2 id="factsTitle">Also in the box</h2>
+  <dl>
+    <div><dt>Your schemas stay with you</dt><dd>The program runs on your computer and shows its page in your browser. It never fetches a remote <code>schemaLocation</code>.</dd></div>
+    <div><dt>WSDL and Schematron too</dt><dd>Services, operations and messages, or patterns, rules and assertions, are read the same way.</dd></div>
+    <div><dt>Validation</dt><dd>Check an XML document against the schema and the Schematron rules you have open.</dd></div>
+    <div><dt>Pictures for your documents</dt><dd>Save any drawing as PNG or SVG.</dd></div>
+    <div><dt>English or French, light or dark</dt><dd>Switch from the page. Your browser remembers.</dd></div>
+    <div><dt>A Java library</dt><dd>The same reading and comparison for your own programs, as <a href="https://central.sonatype.com/artifact/org.jtools/xsdviewer-core">xsdviewer-core on Maven Central</a>.</dd></div>
+  </dl>
+</section>
+
+<section class="download wrap" id="download">
+  <h2>Download, unpack, open a schema</h2>
+  <p>Unpack the archive anywhere and start the launcher. The page opens in your browser.<span id="releaseVersion"></span></p>
+  <ul class="packages">
+    <li data-package="-windows.zip">
+      <h3>Windows</h3>
+      <p>Double-click <code>XsdViewer.exe</code>, or drop a schema on it.</p>
+      <a class="button" href="https://github.com/j4ckk0/XsdViewer/releases/latest">Download for Windows</a>
+    </li>
+    <li data-package="-linux.tar.gz">
+      <h3>Linux</h3>
+      <p>For x64. Run <code>./xsdviewer.sh</code> in the unpacked folder.</p>
+      <a class="button" href="https://github.com/j4ckk0/XsdViewer/releases/latest">Download for Linux</a>
+    </li>
+    <li data-package="-macos.tar.gz">
+      <h3>macOS</h3>
+      <p>For Apple silicon. macOS quarantines downloads, so run this once, then <code>./xsdviewer.sh</code> in the folder:</p>
+      <pre><code>xattr -dr com.apple.quarantine <span data-release-folder>xsdviewer-&lt;version&gt;</span></code></pre>
+      <a class="button" href="https://github.com/j4ckk0/XsdViewer/releases/latest">Download for macOS</a>
+    </li>
+    <li data-package=".jar">
+      <h3>Any system with Java 25</h3>
+      <p>One small file, started with <code>java -jar</code>.</p>
+      <a class="button" href="https://github.com/j4ckk0/XsdViewer/releases/latest">Download the jar</a>
+    </li>
+  </ul>
+  <p class="note">Checksums and release notes are on the <a href="https://github.com/j4ckk0/XsdViewer/releases/latest">release page</a>. No schema at hand? Try the <a href="https://github.com/j4ckk0/XsdViewer/tree/master/samples">samples</a>.</p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>Copyright 2026 jtools.org. XsdViewer is under the <a href="https://github.com/j4ckk0/XsdViewer/blob/master/LICENSE">Apache License 2.0</a>; its archives include an Eclipse Temurin runtime under the GPLv2 with the Classpath Exception (<a href="https://github.com/j4ckk0/XsdViewer/blob/master/NOTICE">notices</a>).</p>
+  <p>Windows is a trademark of Microsoft Corporation, macOS and Apple of Apple Inc., Linux of Linus Torvalds, Java of Oracle, Eclipse and Temurin of the Eclipse Foundation, GitHub of GitHub, Inc. XsdViewer is not affiliated with any of them.</p>
+</footer>
+</body>
+</html>

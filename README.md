@@ -762,6 +762,7 @@ app/src/test/java/        server, workspace and translation tests; the page's co
 app/src/test/js/          the tests of the page's pure modules (Node's test runner, run from Maven when Node is found)
 examples/src/main/java/   four programs over the library; examples/api/ five over the HTTP API; a test runs the Java ones
 samples/                  one sample per thing the tool does: see samples/README.md
+site/                     the landing page, published on GitHub Pages: see PUBLISHING.md
 ```
 
 [architecture.md](architecture.md) draws it — what happens when a schema is read, what the page shows

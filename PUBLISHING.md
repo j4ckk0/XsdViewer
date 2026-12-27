@@ -79,6 +79,21 @@ that has it:
     topics: xml, xsd, xml-schema, wsdl, schematron, viewer, graph, visualization, java,
     java-library, api, developer-tools, web-application, validation, maven
 
+## 6c. The landing page
+
+`site/` is the page for whoever has not downloaded XsdViewer yet, served by GitHub Pages at
+<https://j4ckk0.github.io/XsdViewer/>. The `pages` workflow (`.github/workflows/pages.yml`) publishes it, with
+`screenshots/` beside it, whenever either changes on `master`. A release needs nothing here: the page asks GitHub for
+the latest release's files.
+
+Once, by hand: *Settings ▸ Pages ▸ Build and deployment ▸ Source* = **GitHub Actions**, then run the workflow
+(*Actions ▸ pages ▸ Run workflow*); and set the *Website* field beside **About** to the page's address.
+
+To look at it before pushing:
+
+    mkdir -p target/site && cp -r site/. screenshots target/site/
+    python3 -m http.server -d target/site 8767
+
 ## 7. The library on Maven Central
 
 `core` is meant to be published as `org.jtools:xsdviewer-core`; `app` never is. **This is not part of

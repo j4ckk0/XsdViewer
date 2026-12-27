@@ -486,13 +486,14 @@ XsdViewer/
 │   ├── src/test/java/                    the server, workspace and translation tests, the page's contract
 │   └── src/test/js/                      the tests of the page's pure modules
 ├── examples/                     org.jtools:xsdviewer-examples — programs on the library (src/main/java, run by ExamplesTest) and JavaScript programs on the API (api/*.mjs), on samples/
-├── .github/workflows/            build.yml (mvn package on JDK 25, the jar kept as artefact), release.yml (a pushed tag → the release)
+├── .github/workflows/            build.yml (mvn package on JDK 25, the jar kept as artefact), release.yml (a pushed tag → the release), pages.yml (site/ → GitHub Pages)
 ├── scripts/                      linux/ and windows/: JToolsFramework's devkit scripts (release among them) and jtools; screenshots.py
 ├── jtools.conf, externals.conf   what the devkit's scripts know of XsdViewer; the externals' versions
 ├── README.md, architecture.md, CHANGELOG.md, PUBLISHING.md
 ├── external/                     the externals setup deploys: JDK, Maven, Node.js, the jmods the runtimes are linked from (git-ignored)
 ├── releases/                     output of the dist profile: zip, tar.gz, jar (git-ignored, README only)
 ├── screenshots/                  the five pictures of the README, written by scripts/screenshots.py --docs
+├── site/                         the landing page on GitHub Pages: index.html, style.css, js/ (PUBLISHING.md, section 6c)
 └── samples/                      one sample per thing the tool does (samples/README.md)
 ```
 
